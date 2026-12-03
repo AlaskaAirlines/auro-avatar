@@ -29,8 +29,6 @@ import tokensCss from "./styles/tokens.scss";
  * <auro-avatar code="sea"></auro-avatar>
  * @summary A round avatar image for airports, cities, or custom images, in three sizes.
  * @customElement auro-avatar
- *
- * @slot display - Deprecated: Use the [auro-tail](https://github.com/AlaskaAirlines/auro-tail) component instead. Text displayed below the tail logo. Only rendered when the `tail` attribute is set.
  */
 export class AuroAvatar extends LitElement {
   constructor() {
@@ -96,7 +94,7 @@ export class AuroAvatar extends LitElement {
 
       /**
        * Deprecated: Use the [auro-tail](https://github.com/AlaskaAirlines/auro-tail) component instead.
-       * Sets the airline code, such as `JL`, of the tail logo to show. The `display` slot text appears below the logo.
+       * Sets the airline code, such as `JL`, of the tail logo to show.
        * @deprecated Use the [auro-tail](https://github.com/AlaskaAirlines/auro-tail) component instead.
        */
       tail: {
@@ -215,7 +213,7 @@ export class AuroAvatar extends LitElement {
 
   /**
    * @private
-   * @returns {import("lit").TemplateResult} - The template to render: the tail logo and `display` slot when `tail` is set, otherwise the image.
+   * @returns {import("lit").TemplateResult} - The template to render: the tail logo when `tail` is set, otherwise the image.
    */
   template() {
     if (this.tail) {
@@ -223,7 +221,6 @@ export class AuroAvatar extends LitElement {
         <div>
           <${this.iconTag} category="logos" name="tail-${this.tail}"></${this.iconTag}>
         </div>
-        <slot name="display" class="tailTitle body-default"></slot>
       `;
     }
 
