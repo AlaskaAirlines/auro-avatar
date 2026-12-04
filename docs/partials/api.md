@@ -104,10 +104,3 @@ When the airport image for a `code` isn't available, the avatar shows a default 
 <!-- AURO-GENERATED-CONTENT:END -->
 
 </auro-accordion>
-
-## Restyle with CSS custom properties
-
-Restyle the component by changing the values of the following tokens.
-
-<!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
-<!-- AURO-GENERATED-CONTENT:END -->

@@ -3,17 +3,12 @@
 
 // ---------------------------------------------------------------------
 
-import { AuroIcon } from "@aurodesignsystem/auro-icon/class";
-import { AuroDependencyVersioning } from "@aurodesignsystem/auro-library/scripts/runtime/dependencyTagVersioning.mjs";
-
 import AuroLibraryRuntimeUtils from "@aurodesignsystem/auro-library/scripts/utils/runtimeUtils.mjs";
 // If use litElement base class
 import { LitElement } from "lit";
 import { html } from "lit/static-html.js";
-import iconVersion from "./iconVersion.js";
 
 import styleCss from "./styles/style.scss";
-import tokensCss from "./styles/tokens.scss";
 
 // See https://git.io/JJ6SJ for "How to document your components using JSDoc"
 /**
@@ -40,13 +35,6 @@ export class AuroAvatar extends LitElement {
   _initializeDefaults() {
     this.alt = "";
     this.ariaVisible = null;
-
-    const versioning = new AuroDependencyVersioning();
-
-    /**
-     * @private
-     */
-    this.iconTag = versioning.generateTag("auro-icon", iconVersion, AuroIcon);
 
     /**
      * @private
@@ -93,16 +81,6 @@ export class AuroAvatar extends LitElement {
       },
 
       /**
-       * Deprecated: Use the [auro-tail](https://github.com/AlaskaAirlines/auro-tail) component instead.
-       * Sets the airline code, such as `JL`, of the tail logo to show.
-       * @deprecated Use the [auro-tail](https://github.com/AlaskaAirlines/auro-tail) component instead.
-       */
-      tail: {
-        type: String,
-        reflect: true,
-      },
-
-      /**
        * Sets the size of the avatar. Use `sm` for the smallest, `md` for medium, or leave it unset for the largest. A smaller size also loads a smaller airport image when you use `code`.
        * @type {'sm' | 'md'}
        */
@@ -114,7 +92,7 @@ export class AuroAvatar extends LitElement {
   }
 
   static get styles() {
-    return [styleCss, tokensCss];
+    return [styleCss];
   }
 
   /**
@@ -213,17 +191,9 @@ export class AuroAvatar extends LitElement {
 
   /**
    * @private
-   * @returns {import("lit").TemplateResult} - The template to render: the tail logo when `tail` is set, otherwise the image.
+   * @returns {import("lit").TemplateResult} - The template to render: the avatar image.
    */
   template() {
-    if (this.tail) {
-      return html`
-        <div>
-          <${this.iconTag} category="logos" name="tail-${this.tail}"></${this.iconTag}>
-        </div>
-      `;
-    }
-
     return html`<img alt=${this.alt} src=${this.imageSrc(this.code)} aria-hidden="${this.aria()}">`;
   }
 
