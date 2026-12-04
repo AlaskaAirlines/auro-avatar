@@ -101,19 +101,16 @@ describe("auro-avatar", () => {
     );
   });
 
-  // DEPRECATED: Testing deprecated tail attribute functionality
-  // The tail attribute is deprecated in favor of the auro-tail component
-  it("sets tail image", async () => {
+  it("ignores the removed tail attribute and shows the image", async () => {
     const el = await fixture(html`
-      <auro-avatar type="md" tail="JL">
-        <span slot="display">Japan Airlines</span>
-      </auro-avatar>
+      <auro-avatar type="md" tail="JL"></auro-avatar>
     `);
 
     const root = el.shadowRoot;
-    const icon = root.querySelector("[auro-icon]").getAttribute("name");
 
-    await expect(icon).to.equal("tail-JL");
+    await expect(root.querySelector("[auro-icon]")).to.be.null;
+    await expect(root.querySelector('slot[name="display"]')).to.be.null;
+    await expect(root.querySelector("img")).to.exist;
   });
 
   it('sets auro-avatar to aria-hidden="false"', async () => {
