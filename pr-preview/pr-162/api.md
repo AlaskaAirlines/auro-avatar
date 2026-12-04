@@ -20,7 +20,6 @@ Displays a round image that represents a city, an airport, or a user profile.
 | code        | code        |           | string       |         | Sets the airport whose image the avatar shows, using its airport code, such as `sea`. When the airport has no image, the avatar shows a default partner image. Takes priority over `img`. |
 | img         | img         |           | string       |         | Sets the URL of the image to show, such as `https://example.com/photo.jpg` (the image's `src`). When `code` is set, the avatar ignores `img`.                                             |
 | type        | type        |           | `sm` \| `md` |         | Sets the size of the avatar. Use `sm` for the smallest, `md` for medium, or leave it unset for the largest. A smaller size also loads a smaller airport image when you use `code`.        |
-| tail        | tail        |           | string       |         | Deprecated: Use the [auro-tail](https://github.com/AlaskaAirlines/auro-tail) component instead.<br>Sets the airline code, such as `JL`, of the tail logo to show.                         |
 
 ### Methods
 
@@ -152,18 +151,3 @@ When the airport image for a `code` isn't available, the avatar shows a default 
 <pre class="language-html"><code class="language-html">&lt;auro-avatar code="INVALID"&gt;&lt;/auro-avatar&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
-
-## Restyle with CSS custom properties
-
-Restyle the component by changing the values of the following tokens.
-
-<!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
-<!-- The below code snippet is automatically added from ./../src/styles/tokens.scss -->
-
-<pre class="language-scss"><code class="language-scss">@use '@aurodesignsystem/design-tokens/dist/legacy/auro-classic/SCSSVariables' as vac;
-@use '@aurodesignsystem/design-tokens/dist/themes/alaska/SCSSVariables--alaska' as v;
-&#10;:host {
-  --ds-auro-avatar-tail-container-gradient-color-one: var(--ds-advanced-color-avatar-gradient-top, #{v.$ds-advanced-color-avatar-gradient-top});
-  --ds-auro-avatar-tail-container-gradient-color-two: var(--ds-advanced-color-avatar-gradient-bottom, #{v.$ds-advanced-color-avatar-gradient-bottom});
-}</code></pre>
-<!-- AURO-GENERATED-CONTENT:END -->
