@@ -8,15 +8,20 @@ Displays a round image that represents a city, an airport, or a user profile.
 - **Sizes**: Set `type` to `sm` or `md` for a smaller avatar; it's large by default.
 - **Accessibility**: Set `ariaVisible` and `alt` to make the image visible to screen readers, which skip it by default.
 
+**Example**
+```html
+<auro-avatar code="sea"></auro-avatar>
+```
+
 ### Properties and attributes
 
-| Properties  | Attributes  | Modifiers | Type         | Default | Description                                                                                                                                                                               |
-| ----------- | ----------- | --------- | ------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| alt         | alt         |           | string       | `""`    | Sets the text that screen readers announce for the image, such as "Sunrise over Seattle" (the image's `alt`). Screen readers use it only when `ariaVisible` is set.                       |
-| ariaVisible | ariavisible |           | boolean      |         | Makes the image visible to screen readers, which skip it by default. Set `alt` as well, so screen readers have text to announce.                                                          |
-| code        | code        |           | string       |         | Sets the airport whose image the avatar shows, using its airport code, such as `sea`. When the airport has no image, the avatar shows a default partner image. Takes priority over `img`. |
-| img         | img         |           | string       |         | Sets the URL of the image to show, such as `https://example.com/photo.jpg` (the image's `src`). When `code` is set, the avatar ignores `img`.                                             |
-| type        | type        |           | `sm` \| `md` |         | Sets the size of the avatar. Use `sm` for the smallest, `md` for medium, or leave it unset for the largest. A smaller size also loads a smaller airport image when you use `code`.        |
+| Properties  | Attributes  | Modifiers | Type         | Default | Category | Description                                                                                                                                                                               |
+| ----------- | ----------- | --------- | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| alt         | alt         |           | string       | `""`    | a11y     | Sets the text that screen readers announce for the image, such as "Sunrise over Seattle" (the image's `alt`). Screen readers use it only when `ariaVisible` is set.                       |
+| ariaVisible | ariavisible |           | boolean      |         | a11y     | Makes the image visible to screen readers, which skip it by default. Set `alt` as well, so screen readers have text to announce.                                                          |
+| code        | code        |           | string       |         | ui       | Sets the airport whose image the avatar shows, using its airport code, such as `sea`. When the airport has no image, the avatar shows a default partner image. Takes priority over `img`. |
+| img         | img         |           | string       |         | ui       | Sets the URL of the image to show, such as `https://example.com/photo.jpg` (the image's `src`). When `code` is set, the avatar ignores `img`.                                             |
+| type        | type        |           | `sm` \| `md` |         | ui       | Sets the size of the avatar. Use `sm` for the smallest, `md` for medium, or leave it unset for the largest. A smaller size also loads a smaller airport image when you use `code`.        |
 
 ### Methods
 
