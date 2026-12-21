@@ -11,15 +11,18 @@ Displays a round image that represents a city, an airport, or a user profile.
 - **Sizes**: Set `type` to `sm` or `md` for a smaller avatar; it's large by default.
 - **Accessibility**: Set `ariaVisible` and `alt` to make the image visible to screen readers, which skip it by default.
 
+**Example**
+<pre class="language-html"><code class="language-html">&lt;auro-avatar code="sea"&gt;&lt;/auro-avatar&gt;</code></pre>
+
 ### Properties and attributes
 
-| Properties  | Attributes  | Modifiers | Type         | Default | Description                                                                                                                                                                               |
-| ----------- | ----------- | --------- | ------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| alt         | alt         |           | string       | `""`    | Sets the text that screen readers announce for the image, such as "Sunrise over Seattle" (the image's `alt`). Screen readers use it only when `ariaVisible` is set.                       |
-| ariaVisible | ariavisible |           | boolean      |         | Makes the image visible to screen readers, which skip it by default. Set `alt` as well, so screen readers have text to announce.                                                          |
-| code        | code        |           | string       |         | Sets the airport whose image the avatar shows, using its airport code, such as `sea`. When the airport has no image, the avatar shows a default partner image. Takes priority over `img`. |
-| img         | img         |           | string       |         | Sets the URL of the image to show, such as `https://example.com/photo.jpg` (the image's `src`). When `code` is set, the avatar ignores `img`.                                             |
-| type        | type        |           | `sm` \| `md` |         | Sets the size of the avatar. Use `sm` for the smallest, `md` for medium, or leave it unset for the largest. A smaller size also loads a smaller airport image when you use `code`.        |
+| Properties  | Attributes  | Modifiers | Type         | Default | Category | Description                                                                                                                                                                               |
+| ----------- | ----------- | --------- | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| alt         | alt         |           | string       | `""`    | a11y     | Sets the text that screen readers announce for the image, such as "Sunrise over Seattle" (the image's `alt`). Screen readers use it only when `ariaVisible` is set.                       |
+| ariaVisible | ariavisible |           | boolean      |         | a11y     | Makes the image visible to screen readers, which skip it by default. Set `alt` as well, so screen readers have text to announce.                                                          |
+| code        | code        |           | string       |         | ui       | Sets the airport whose image the avatar shows, using its airport code, such as `sea`. When the airport has no image, the avatar shows a default partner image. Takes priority over `img`. |
+| img         | img         |           | string       |         | ui       | Sets the URL of the image to show, such as `https://example.com/photo.jpg` (the image's `src`). When `code` is set, the avatar ignores `img`.                                             |
+| type        | type        |           | `sm` \| `md` |         | ui       | Sets the size of the avatar. Use `sm` for the smallest, `md` for medium, or leave it unset for the largest. A smaller size also loads a smaller airport image when you use `code`.        |
 
 ### Methods
 
@@ -27,6 +30,8 @@ Displays a round image that represents a city, an airport, or a user profile.
 | -------- | ------------------------------------------------------------- | ------ | -------------------------------------------------------- |
 | register | `name` (string) - The tag name to register the element under. |        | Registers the element with the browser under a tag name. |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Basic
 
@@ -40,7 +45,6 @@ Displays a round image that represents a city, an airport, or a user profile.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-avatar&gt;&lt;/auro-avatar&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -61,7 +65,6 @@ The `auro-avatar` element is hidden from screen readers by default. To make the 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/accessibility.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/accessibility.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-avatar ariaVisible alt="beautiful image of the sky"&gt;&lt;/auro-avatar&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -80,7 +83,6 @@ Use the `code` attribute to show the image for an airport, such as `sea`. When t
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/code.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/code.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-avatar code="sea"&gt;&lt;/auro-avatar&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -101,7 +103,6 @@ Use the `img` attribute to show your own image. When `code` is set, the avatar i
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/custom-image.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/custom-image.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-avatar img="https://picsum.photos/200?random=0"&gt;&lt;/auro-avatar&gt;
 &lt;auro-avatar img="https://picsum.photos/200?random=1" type="md"&gt;&lt;/auro-avatar&gt;
 &lt;auro-avatar img="https://picsum.photos/200?random=2" type="sm"&gt;&lt;/auro-avatar&gt;</code></pre>
@@ -124,7 +125,6 @@ Use the `type` attribute to set the size of the avatar: `sm`, `md`, or the defau
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/size.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/size.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-avatar code="boi"&gt;&lt;/auro-avatar&gt;
 &lt;auro-avatar type="md" code="anc"&gt;&lt;/auro-avatar&gt;
 &lt;auro-avatar type="sm" code="mke"&gt;&lt;/auro-avatar&gt;</code></pre>
@@ -147,7 +147,7 @@ When the airport image for a `code` isn't available, the avatar shows a default 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/fallback.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/fallback.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-avatar code="INVALID"&gt;&lt;/auro-avatar&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
+<!-- AURO-GENERATED-CONTENT:END -->
